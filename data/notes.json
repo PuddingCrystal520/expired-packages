@@ -144,12 +144,11 @@
    "zh": "計算外部算式時可能被執行任意程式碼"
   },
   "use": [
-   "expr-eval-fork",
    "mathjs"
   ],
   "tip": {
-   "en": "The fork needs the fewest changes",
-   "zh": "分支版改動最小"
+   "en": "The syntax differs slightly, so check your existing expressions",
+   "zh": "語法略有不同，換過去要檢查現有的算式"
   }
  },
  "extract-zip": {
@@ -161,8 +160,8 @@
    "yauzl"
   ],
   "tip": {
-   "en": "Lower level: you write the files yourself",
-   "zh": "較底層，要自己處理寫檔"
+   "en": "Lower level: you write the files yourself, so reject symbolic links in untrusted archives",
+   "zh": "較底層，要自己寫檔。解壓來路不明的檔案時，記得拒絕符號連結"
   }
  },
  "git-clone": {
@@ -211,8 +210,8 @@
    "ipaddr.js"
   ],
   "tip": {
-   "en": "",
-   "zh": ""
+   "en": "Use ipaddr.process(address).range(): only unicast is a public address",
+   "zh": "用 ipaddr.process(位址).range() 判斷，只有 unicast 才是公開 IP"
   }
  },
  "is_js": {
@@ -340,8 +339,8 @@
    "ipaddr.js"
   ],
   "tip": {
-   "en": "",
-   "zh": ""
+   "en": "Use ipaddr.process(address).range(): only unicast is a public address",
+   "zh": "用 ipaddr.process(位址).range() 判斷，只有 unicast 才是公開 IP"
   }
  },
  "replicator": {
@@ -360,15 +359,15 @@
  },
  "request": {
   "problem": {
-   "en": "Can be redirected into calling your internal network",
-   "zh": "可能被轉址騙去連內部網路"
+   "en": "A redirect between http and https can bypass your internal network filter",
+   "zh": "在 http 和 https 之間轉址，可以繞過你設的內部網路防護"
   },
   "use": [
    "got"
   ],
   "tip": {
-   "en": "Node's built-in fetch also works",
-   "zh": "也可以直接用 Node 內建的 fetch"
+   "en": "Node’s built-in fetch also works. Both follow redirects by default, so when users supply the URL, turn that off or filter http and https alike",
+   "zh": "也可以用 Node 內建的 fetch。兩者預設都會跟著轉址，網址來自使用者時要關掉，或 http 和 https 都設防護"
   }
  },
  "showdown": {
