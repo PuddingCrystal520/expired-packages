@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>過期套件檢查</title>
+<meta name="description" content="貼上 package.json，看看你的專案裝了幾個漏洞放很久沒修的 npm 套件，以及可以換成什麼。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161614);--ink:light-dark(#141412,#f4f2ea);--dim:light-dark(#5d5b54,#b3b0a5);--line:light-dark(#d9d6cb,#3a3933);--red:light-dark(#c8102e,#ff6b78);--track:light-dark(#efece1,#2a2925);--y:#ffd91a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.1;font-weight:900;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.2;font-weight:900;margin:0 0 8px}
+p{margin:0 0 12px;max-width:40em}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid #1450d2;outline-offset:2px}
+.top{background:var(--y);color:#141412}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,5vw,72px);align-items:start}
+label{font-weight:700}
+textarea{display:block;width:100%;height:236px;margin:6px 0 12px;padding:14px;border:2px solid #141412;border-radius:4px;background:#fff;color:#141412;font:16px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+textarea.over{outline:4px dashed #c8102e}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.btn{min-height:44px;padding:9px 18px;border:2px solid #141412;border-radius:4px;background:#141412;color:#fff;font-weight:700;font-size:16px;line-height:1.4;font-family:inherit;cursor:pointer}
+.alt{background:transparent;color:#141412}
+.btn input{position:absolute;opacity:0;width:1px;height:1px}.btn:focus-within{outline:3px solid #1450d2;outline-offset:2px}
+.small{font-size:14px;margin:12px 0 0}
+.slip{position:relative;background:#fff;color:#141412;padding:28px 24px 34px;filter:drop-shadow(0 10px 0 #0002);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
+.slip h2{font-size:20px;text-align:center;margin:0}.slip .c{text-align:center;font-size:14px;margin:0 0 14px}
+.slip ul{list-style:none;margin:0;padding:10px 0;border-block:2px dashed #141412;max-height:330px;overflow:auto}
+.slip li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:5px 0}
+.slip li b{overflow-wrap:anywhere}.slip li small{grid-column:1/-1;font-size:14px;color:#4c4a43}
+.sum{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;padding-top:10px}
+.sum strong{font-size:44px;line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums}
+.stamp{display:inline-block;margin:14px 0 16px;padding:4px 16px;border:4px solid #c8102e;border-radius:6px;color:#c8102e;font-weight:900;font-size:24px;transform:rotate(-5deg)}
+.stamp.ok{border-color:#14532d;color:#14532d}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.tools input,.tools select{min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.4;font-family:inherit}
+.tools input{flex:1 1 200px}
+ol{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.1fr);gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
+.it.hit{box-shadow:inset 6px 0 var(--y);padding-left:18px}
+.it h3{margin:0;font-size:20px;line-height:1.3;overflow-wrap:anywhere}.it p{margin:2px 0 0}
+.it .m{font-size:14px;color:var(--dim)}
+.days{font-weight:900;font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums}.days small{font-size:14px;font-weight:500}
+.bar{height:10px;background:var(--track);margin:6px 0}.bar i{display:block;height:100%;background:var(--red)}
+.swap code{font:700 16px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.tag{color:var(--red);font-weight:700}
+.foot{background:#141412;color:#f4f2ea}.foot ul{margin:0;padding-left:1.2em;max-width:46em}.foot li{margin:6px 0}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:minmax(0,1fr)}textarea{height:190px}}
+</style></head><body>
+<header class="band top"><div class="in hero">
+<section>
+<h1><span style="display:inline-block">你的專案裝了</span><span style="display:inline-block">幾個過期套件？</span></h1>
+<p>貼上 <b>package.json</b>，看看哪些套件的漏洞公開很久了，npm 上的最新版卻還沒修。</p>
+<label for="src">package.json 或 package-lock.json</label>
+<textarea id="src" spellcheck="false" autocomplete="off"></textarea>
+<div class="row"><label class="btn">選擇檔案<input id="file" type="file" accept=".json,application/json"></label><button class="alt" id="clear" type="button">清空</button></div>
+<p class="small" id="note">目前是範例，貼上你自己的就會重新檢查。檔案只在你的瀏覽器裡處理，不會上傳。用 package-lock.json 還能抓到間接安裝的套件。</p>
+</section>
+<section class="slip" aria-live="polite" id="slip"></section>
+</div></header>
+<main class="band"><div class="in">
+<h2>早該換掉的 <span id="cnt"></span> 個套件</h2>
+<p>每週下載都超過 10 萬次，中風險以上的漏洞公開超過 90 天，而 npm 最新版仍在受影響範圍內。</p>
+<div class="tools"><input id="find" type="search" placeholder="搜尋套件" aria-label="搜尋套件"><select id="sort" aria-label="排序"><option value="d">下載量最多</option><option value="t">放最久</option><option value="c">漏洞最多</option></select><select id="kind" aria-label="狀態"><option value="">全部狀態</option><option value="idle">沒再發新版</option><option value="dep">作者宣布棄用</option><option value="live">仍在發新版</option></select></div>
+<ol id="list"></ol>
+</div></main>
+<footer class="band foot"><div class="in"><h2>這份榜單怎麼來的</h2>
+<ul><li>漏洞來自 GitHub 漏洞資料庫，下載量來自 npm，下載量是最近一週的數字，資料日期 <span id="asof"></span>。</li>
+<li>上榜代表 npm 最新版落在公告的受影響範圍內，不代表你的專案一定會被攻擊，要看你怎麼使用它。</li>
+<li>下載量包含自動建置和間接安裝，不等於使用人數。</li>
+<li>替代方案不一定能直接替換，換之前請先測試。</li>
+<li>很多維護者是無償付出，停止維護是他們的自由。這裡催的是還在安裝的我們。</li></ul></div></footer>
+<script type="module">
+const {updated,packages:DATA}=await (await fetch("data.json")).json();
+const SEV=['中風險','高風險','嚴重'],ST={idle:'沒再發新版',dep:'作者宣布棄用',live:'仍在發新版'};
+const SAMPLE=JSON.stringify({name:'my-shop',dependencies:{express:'^5.0.0',hbs:'^4.2.0',lodash:'^4.18.0',request:'^2.88.2',xlsx:'^0.18.5'},devDependencies:{'extract-zip':'^2.0.1'}},null,2);
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=n=>n.toLocaleString('zh-TW');
+const wan=n=>n>=1e8?(n/1e8).toFixed(1)+' 億':n>=1e6?num(Math.round(n/1e4))+' 萬':(n/1e4).toFixed(1)+' 萬';
+const age=s=>Math.floor((Date.now()-Date.parse(s+'T00:00:00Z'))/864e5);
+for(const p of DATA)p.t=age(p.v[0][1]);
+const BY=new Map(DATA.map(p=>[p.n,p])),MAX=Math.max(...DATA.map(p=>p.t));
+const ver=v=>String(v).split('-')[0].split('.').map(Number);
+const older=(a,b)=>{const x=ver(a),y=ver(b);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return (x[i]||0)<(y[i]||0);return false};
+const obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
+// Returns Map(name -> direct?) of every package in a package.json or lockfile (v1 to v3)
+function read(text){
+  const j=JSON.parse(text);if(!j||typeof j!=='object'||Array.isArray(j))throw Error('shape');
+  const out=new Map(),add=(n,v,direct)=>{
+    v=typeof v==='string'?v:'';
+    const a=v.match(/^npm:(@?[^@]+)(?:@(.*))?$/);if(a){n=a[1];v=a[2]||''}
+    if(/^(https?:|git|file:|link:|workspace:|github:)/.test(v))return;
+    const p=BY.get(n);if(p&&/^\d+\.\d+\.\d+/.test(v)&&older(v,p.min))return;
+    out.set(n,out.get(n)||direct)};
+  const deps=['dependencies','devDependencies','optionalDependencies','peerDependencies'];
+  if(j.packages&&typeof j.packages==='object'&&!Array.isArray(j.packages)){
+    const root=new Set();
+    for(const [k,p] of Object.entries(j.packages))if(!k.includes('node_modules/'))for(const d of deps)Object.keys(obj(obj(p)[d])).forEach(n=>root.add(n));
+    for(const [k,p0] of Object.entries(j.packages)){const p=obj(p0),i=k.lastIndexOf('node_modules/');if(i<0||p.link)continue;
+      const key=k.slice(i+13);
+      if(p.resolved&&!/registry|npmjs|yarnpkg|npmmirror/.test(p.resolved))continue;
+      add(p.name||key,p.version,root.has(key)&&i===0)}
+  }else if(j.lockfileVersion){
+    const walk=(o)=>{for(const [n,p] of Object.entries(obj(o))){add(n,obj(p).version,false);walk(obj(p).dependencies)}};walk(j.dependencies);
+    out.lock1=true;
+  }else{for(const d of deps)for(const [n,v] of Object.entries(obj(j[d])))add(n,v,true)}
+  return out}
+let hits=[],share='';
+function slip(html){$('slip').innerHTML=html}
+function check(text,file){
+  hits=[];
+  if(!text.trim()){slip('<h2>等你貼上來</h2><p class="c" style="margin:10px 0 0">貼上內容或選擇檔案，結果會印在這裡。</p>');list();return}
+  let m;try{m=read(text)}catch{slip('<h2>看不懂這份內容</h2><p class="c" style="margin:10px 0 0">請貼上完整的 package.json 或 package-lock.json，從第一個 { 到最後一個 }。</p>');list();return}
+  hits=DATA.filter(p=>m.has(p.n)).sort((a,b)=>b.t-a.t);
+  const n=hits.length,top=hits[0];
+  share=n?`我的專案裝了 ${n} 個過期套件，最久的是 ${top.n}，漏洞已經公開 ${num(top.t)} 天還沒修。你的呢？`:`我檢查了 ${num(m.size)} 個套件，一個過期的都沒有。你的呢？`;
+  slip(`<h2>過期套件收據</h2><p class="c">${file?esc(file)+'，':''}檢查了 ${num(m.size)} 個套件</p>
+  <ul tabindex="0" aria-label="檢查結果">${n?hits.map(p=>`<li><b>${esc(p.n)}</b><span>${num(p.t)} 天</span><small>${p.alt.length?'可換成 '+p.alt.map(esc).join(' 或 '):esc(p.how)}${m.get(p.n)||m.lock1?'':'（間接安裝）'}</small></li>`).join(''):'<li>沒有買到過期品<small>只比對這份榜單，不代表沒有其他漏洞</small></li>'}</ul>
+  <div class="sum"><span>過期套件</span><strong>${n}</strong></div>
+  <div style="text-align:center"><span class="stamp${n?'':' ok'}">${n?'該換了':'全部新鮮'}</span></div>
+  <button id="copy" type="button" style="width:100%">複製結果去分享</button>`);
+  $('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(share);b.textContent='已複製'}catch{b.outerHTML=`<p class="small" style="user-select:all">${esc(share)}</p>`}};
+  list()}
+function list(){
+  const q=$('find').value.trim().toLowerCase(),k=$('kind').value,s=$('sort').value,mine=new Set(hits.map(p=>p.n));
+  const r=DATA.filter(p=>p.n.toLowerCase().includes(q)&&(!k||p.st===k)).sort((a,b)=>s==='t'?b.t-a.t:s==='c'?b.v.length-a.v.length||b.d-a.d:b.d-a.d);
+  $('list').innerHTML=r.map(p=>`<li class="it${mine.has(p.n)?' hit':''}">
+  <div><h3>${esc(p.n)}</h3><p>${esc(p.q)}</p><p class="m">每週下載 ${wan(p.d)}次，${ST[p.st]}，最後發版 ${p.last}${mine.has(p.n)?'。<b>你的專案有裝</b>':''}</p></div>
+  <div><div class="days">${num(p.t)} <small>天沒修</small></div><div class="bar"><i style="width:${p.t/MAX*100}%"></i></div><p class="m"><span class="tag">${SEV[p.s]}</span>，${p.v.length} 個漏洞，<a href="https://github.com/advisories/${p.v[0][0]}" target="_blank" rel="noopener">看最早的公告</a></p></div>
+  <div class="swap"><p class="m">建議</p>${p.alt.length?`<p>換成 ${p.alt.map(a=>`<a href="https://www.npmjs.com/package/${esc(a)}" target="_blank" rel="noopener"><code>${esc(a)}</code></a>`).join(' 或 ')}</p>`:''}${p.how?`<p>${esc(p.how)}</p>`:''}</div></li>`).join('')||'<li class="it"><p>找不到符合的套件。不在榜上不代表沒有漏洞。</p></li>'}
+$('cnt').textContent=DATA.length;
+$('src').value=SAMPLE;check(SAMPLE);
+$('src').addEventListener('input',e=>check(e.target.value));
+$('clear').onclick=()=>{$('src').value='';$('src').dispatchEvent(new Event('input',{bubbles:true}));$('src').focus()};
+async function load(f){if(!f)return;const t=await f.text();if(t.length<2e5){$('src').value=t}else $('src').value='';check(t,f.name)}
+$('file').onchange=e=>{load(e.target.files[0]);e.target.value=''};
+$('src').addEventListener('dragover',e=>{e.preventDefault();e.target.classList.add('over')});
+$('src').addEventListener('dragleave',e=>e.target.classList.remove('over'));
+$('src').addEventListener('drop',e=>{e.target.classList.remove('over');if(e.dataTransfer.files[0]){e.preventDefault();load(e.dataTransfer.files[0])}});
+for(const i of['find','sort','kind'])$(i).addEventListener('input',list);
+$('asof').textContent=updated;
+</script>
+</body></html>
