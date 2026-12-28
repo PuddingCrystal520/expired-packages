@@ -144,7 +144,7 @@ for (const p of previous.packages) {
   if (!stillOpen.has(p.n) && !(p.n in excluded)) fixed.push({ name: p.n, date: today });
 }
 
-writeJson('site/data.json', { updated: today, packages });
+writeJson('site/data.json', { updated: new Date().toISOString(), packages });
 writeJson('data/pending.json', pending);
 writeJson('data/fixed.json', fixed);
 console.log(`Listed ${packages.length}, waiting for review ${pending.length}, fixed so far ${fixed.length}.`);

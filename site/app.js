@@ -3,6 +3,7 @@ import { readPackages } from './parse.js';
 import { drawReceipt } from './receipt.js';
 
 const REPO = 'github.com/PuddingCrystal520/expired-packages';
+const UPDATE_UTC = [22, 17]; // Same time as the schedule in .github/workflows/update.yml
 const SAMPLE = JSON.stringify({
   name: 'my-shop',
   dependencies: { express: '^5.0.0', hbs: '^4.2.0', lodash: '^4.18.0', request: '^2.88.2', xlsx: '^0.18.5' },
@@ -26,6 +27,16 @@ let hits = [], checked = 0;
 const compact = n => new Intl.NumberFormat(t.locale, { notation: 'compact', maximumSignificantDigits: 3 }).format(n) + (lang === 'zh' ? ' ' : '');
 const options = p => p.alt.map(esc).join(t.or);
 
+function nextUpdate(now = new Date()) {
+  const next = new Date(now);
+  next.setUTCHours(...UPDATE_UTC, 0, 0);
+  if (next <= now) next.setUTCDate(next.getUTCDate() + 1);
+  return next;
+}
+// Shown in the visitor's own time zone.
+const day = d => new Date(d).toLocaleDateString(t.locale, { year: 'numeric', month: 'long', day: 'numeric' });
+const dayTime = d => d.toLocaleString(t.locale, { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+
 function renderPage() {
   document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
   for (const el of document.querySelectorAll('[data-t]')) {
@@ -38,7 +49,8 @@ function renderPage() {
   $('find').placeholder = t.find;
   for (const id of ['find', 'sort', 'kind']) $(id).setAttribute('aria-label', t[id]);
   $('listTitle').textContent = t.listTitle(DATA.length);
-  $('about').innerHTML = t.about(updated).map(s => `<li>${esc(s)}</li>`).join('');
+  $('when').textContent = t.when(day(updated), dayTime(nextUpdate()));
+  $('about').innerHTML = t.about(day(updated)).map(s => `<li>${esc(s)}</li>`).join('');
   $('cardImg').alt = t.cardAlt;
   renderSlip();
 }
