@@ -1,266 +1,500 @@
 {
  "@actions/glob": {
-  "problem": "globEscape 函式遇到特製輸入可能卡死",
+  "problem": {
+   "en": "Crafted input to globEscape can hang the process",
+   "zh": "globEscape 函式遇到特製輸入可能卡死"
+  },
   "use": [
    "tinyglobby"
   ],
-  "tip": "沒用到 globEscape 的話影響較小"
+  "tip": {
+   "en": "Less of a concern if you don't use globEscape",
+   "zh": "沒用到 globEscape 的話影響較小"
+  }
  },
  "@cyntler/react-doc-viewer": {
-  "problem": "預覽純文字檔時沒有過濾內容",
+  "problem": {
+   "en": "Text file previews don't sanitize their content",
+   "zh": "預覽純文字檔時沒有過濾內容"
+  },
   "use": [
    "react-pdf"
   ],
-  "tip": "只適用 PDF"
+  "tip": {
+   "en": "PDF only",
+   "zh": "只適用 PDF"
+  }
  },
  "@mariozechner/pi-coding-agent": {
-  "problem": "共用的 Linux 主機上可能被其他使用者提權",
+  "problem": {
+   "en": "Other users of a shared Linux machine can gain your privileges",
+   "zh": "共用的 Linux 主機上可能被其他使用者提權"
+  },
   "use": [
    "@earendil-works/pi-coding-agent"
   ],
-  "tip": "同一個套件搬家"
+  "tip": {
+   "en": "Same package, new name",
+   "zh": "同一個套件搬家"
+  }
  },
  "@nx/s3-cache": {
-  "problem": "惡意快取檔可能寫到資料夾外",
+  "problem": {
+   "en": "A malicious cache file can write outside the target folder",
+   "zh": "惡意快取檔可能寫到資料夾外"
+  },
   "use": [],
-  "tip": "依 Nx 官方說明改用其他快取方式"
+  "tip": {
+   "en": "Follow Nx's docs to move to another cache option",
+   "zh": "依 Nx 官方說明改用其他快取方式"
+  }
  },
  "angular": {
-  "problem": "多個跨站腳本與卡死問題",
+  "problem": {
+   "en": "Several script injection and hanging problems",
+   "zh": "多個跨站腳本與卡死問題"
+  },
   "use": [
    "@angular/core"
   ],
-  "tip": "AngularJS 已停止支援，需要改寫"
+  "tip": {
+   "en": "AngularJS is end-of-life, so this means a rewrite",
+   "zh": "AngularJS 已停止支援，需要改寫"
+  }
  },
  "angular-sanitize": {
-  "problem": "可能繞過圖片來源限制",
+  "problem": {
+   "en": "Image source restrictions can be bypassed",
+   "zh": "可能繞過圖片來源限制"
+  },
   "use": [
    "dompurify"
   ],
-  "tip": "AngularJS 已停止支援"
+  "tip": {
+   "en": "AngularJS is end-of-life",
+   "zh": "AngularJS 已停止支援"
+  }
  },
  "apollo-server": {
-  "problem": "可能被特製請求癱瘓",
+  "problem": {
+   "en": "Crafted requests can take the server down",
+   "zh": "可能被特製請求癱瘓"
+  },
   "use": [
    "@apollo/server"
   ],
-  "tip": "官方的後續版本"
+  "tip": {
+   "en": "The official successor",
+   "zh": "官方的後續版本"
+  }
  },
  "apollo-server-core": {
-  "problem": "特定瀏覽器問題會繞過跨站請求防護",
+  "problem": {
+   "en": "A browser bug gets around its cross-site request protection",
+   "zh": "特定瀏覽器問題會繞過跨站請求防護"
+  },
   "use": [
    "@apollo/server"
   ],
-  "tip": "官方的後續版本"
+  "tip": {
+   "en": "The official successor",
+   "zh": "官方的後續版本"
+  }
  },
  "bigint-buffer": {
-  "problem": "特定輸入可能讓程式當掉",
+  "problem": {
+   "en": "Certain input can crash the process",
+   "zh": "特定輸入可能讓程式當掉"
+  },
   "use": [],
-  "tip": "改用 Node 內建的 Buffer.readBigUInt64LE 等方法"
+  "tip": {
+   "en": "Use Node's built-in Buffer.readBigUInt64LE and friends",
+   "zh": "改用 Node 內建的 Buffer.readBigUInt64LE 等方法"
+  }
  },
  "decompress": {
-  "problem": "解壓縮惡意檔案時，可能讀寫資料夾外的檔案",
+  "problem": {
+   "en": "A malicious archive can read or write files outside the target folder",
+   "zh": "解壓縮惡意檔案時，可能讀寫資料夾外的檔案"
+  },
   "use": [
    "@xhmikosr/decompress"
   ],
-  "tip": "有人維護的分支"
+  "tip": {
+   "en": "A maintained fork",
+   "zh": "有人維護的分支"
+  }
  },
  "dicer": {
-  "problem": "一個惡意上傳請求就能讓伺服器當掉",
+  "problem": {
+   "en": "One malicious upload can crash the server",
+   "zh": "一個惡意上傳請求就能讓伺服器當掉"
+  },
   "use": [
    "@fastify/busboy"
   ],
-  "tip": "處理檔案上傳"
+  "tip": {
+   "en": "For handling file uploads",
+   "zh": "處理檔案上傳"
+  }
  },
  "expr-eval": {
-  "problem": "計算外部算式時可能被執行任意程式碼",
+  "problem": {
+   "en": "Evaluating outside expressions can run arbitrary code",
+   "zh": "計算外部算式時可能被執行任意程式碼"
+  },
   "use": [
    "expr-eval-fork",
    "mathjs"
   ],
-  "tip": "分支版改動最小"
+  "tip": {
+   "en": "The fork needs the fewest changes",
+   "zh": "分支版改動最小"
+  }
  },
  "extract-zip": {
-  "problem": "解壓縮惡意檔案時，可能把檔案寫到資料夾外",
+  "problem": {
+   "en": "A malicious archive can write files outside the target folder",
+   "zh": "解壓縮惡意檔案時，可能把檔案寫到資料夾外"
+  },
   "use": [
    "yauzl"
   ],
-  "tip": "較底層，要自己處理寫檔"
+  "tip": {
+   "en": "Lower level: you write the files yourself",
+   "zh": "較底層，要自己處理寫檔"
+  }
  },
  "git-clone": {
-  "problem": "可能被注入系統指令",
+  "problem": {
+   "en": "System commands can be injected",
+   "zh": "可能被注入系統指令"
+  },
   "use": [
    "simple-git"
   ],
-  "tip": ""
+  "tip": {
+   "en": "",
+   "zh": ""
+  }
  },
  "hbs": {
-  "problem": "把外部輸入直接傳給樣板時，可能洩漏伺服器檔案",
+  "problem": {
+   "en": "Passing outside input straight to a template can leak server files",
+   "zh": "把外部輸入直接傳給樣板時，可能洩漏伺服器檔案"
+  },
   "use": [
    "express-handlebars"
   ],
-  "tip": "不論用哪個，都別把整包請求資料傳進 render"
+  "tip": {
+   "en": "Whichever you use, never pass the whole request body to render",
+   "zh": "不論用哪個，都別把整包請求資料傳進 render"
+  }
  },
  "hoek": {
-  "problem": "複製物件時可能被污染",
+  "problem": {
+   "en": "Cloning objects can lead to prototype pollution",
+   "zh": "複製物件時可能被污染"
+  },
   "use": [
    "@hapi/hoek"
   ],
-  "tip": "同一個套件搬家"
+  "tip": {
+   "en": "Same package, new name",
+   "zh": "同一個套件搬家"
+  }
  },
  "ip": {
-  "problem": "把部分內部 IP 誤認成公開 IP",
+  "problem": {
+   "en": "Mistakes some internal IP addresses for public ones",
+   "zh": "把部分內部 IP 誤認成公開 IP"
+  },
   "use": [
    "ipaddr.js"
   ],
-  "tip": ""
+  "tip": {
+   "en": "",
+   "zh": ""
+  }
  },
  "is_js": {
-  "problem": "特製輸入可能讓程式卡死",
+  "problem": {
+   "en": "Crafted input can hang the process",
+   "zh": "特製輸入可能讓程式卡死"
+  },
   "use": [
    "zod"
   ],
-  "tip": "簡單檢查用 typeof 就夠"
+  "tip": {
+   "en": "typeof is enough for simple checks",
+   "zh": "簡單檢查用 typeof 就夠"
+  }
  },
  "js-video-url-parser": {
-  "problem": "特製網址可能讓程式卡死",
+  "problem": {
+   "en": "A crafted URL can hang the process",
+   "zh": "特製網址可能讓程式卡死"
+  },
   "use": [
    "get-video-id"
   ],
-  "tip": ""
+  "tip": {
+   "en": "",
+   "zh": ""
+  }
  },
  "lodash.pick": {
-  "problem": "處理外部輸入時物件可能被污染",
+  "problem": {
+   "en": "External input can pollute objects",
+   "zh": "處理外部輸入時物件可能被污染"
+  },
   "use": [
    "lodash"
   ],
-  "tip": "主套件已修好"
+  "tip": {
+   "en": "Fixed in the main lodash package",
+   "zh": "主套件已修好"
+  }
  },
  "lodash.set": {
-  "problem": "處理外部輸入時物件可能被污染",
+  "problem": {
+   "en": "External input can pollute objects",
+   "zh": "處理外部輸入時物件可能被污染"
+  },
   "use": [
    "lodash"
   ],
-  "tip": "主套件已修好"
+  "tip": {
+   "en": "Fixed in the main lodash package",
+   "zh": "主套件已修好"
+  }
  },
  "mockjs": {
-  "problem": "處理外部輸入時物件可能被污染",
+  "problem": {
+   "en": "External input can pollute objects",
+   "zh": "處理外部輸入時物件可能被污染"
+  },
   "use": [
    "@faker-js/faker",
    "msw"
   ],
-  "tip": "前者產生假資料，後者攔截請求"
+  "tip": {
+   "en": "The first makes fake data, the second intercepts requests",
+   "zh": "前者產生假資料，後者攔截請求"
+  }
  },
  "ngrok": {
-  "problem": "可能被注入系統指令",
+  "problem": {
+   "en": "System commands can be injected",
+   "zh": "可能被注入系統指令"
+  },
   "use": [
    "@ngrok/ngrok"
   ],
-  "tip": "ngrok 官方的新套件"
+  "tip": {
+   "en": "ngrok's own newer package",
+   "zh": "ngrok 官方的新套件"
+  }
  },
  "parse-git-config": {
-  "problem": "讀取惡意設定檔時物件可能被污染",
+  "problem": {
+   "en": "A malicious config file can pollute objects",
+   "zh": "讀取惡意設定檔時物件可能被污染"
+  },
   "use": [
    "ini"
   ],
-  "tip": "也可以直接呼叫 git config --list"
+  "tip": {
+   "en": "Or call git config --list",
+   "zh": "也可以直接呼叫 git config --list"
+  }
  },
  "parsejson": {
-  "problem": "特製輸入可能讓程式卡死",
+  "problem": {
+   "en": "Crafted input can hang the process",
+   "zh": "特製輸入可能讓程式卡死"
+  },
   "use": [],
-  "tip": "改用內建的 JSON.parse"
+  "tip": {
+   "en": "Use the built-in JSON.parse",
+   "zh": "改用內建的 JSON.parse"
+  }
  },
  "pkg": {
-  "problem": "同一台電腦的其他使用者可能換掉你的執行檔",
+  "problem": {
+   "en": "Another user on the same machine can swap your executable",
+   "zh": "同一台電腦的其他使用者可能換掉你的執行檔"
+  },
   "use": [
    "@yao-pkg/pkg"
   ],
-  "tip": "有人維護的分支"
+  "tip": {
+   "en": "A maintained fork",
+   "zh": "有人維護的分支"
+  }
  },
  "private-ip": {
-  "problem": "漏認部分內部 IP 範圍",
+  "problem": {
+   "en": "Misses some internal IP ranges",
+   "zh": "漏認部分內部 IP 範圍"
+  },
   "use": [
    "ipaddr.js"
   ],
-  "tip": ""
+  "tip": {
+   "en": "",
+   "zh": ""
+  }
  },
  "replicator": {
-  "problem": "還原不可信的資料時可能出事",
+  "problem": {
+   "en": "Restoring untrusted data is unsafe",
+   "zh": "還原不可信的資料時可能出事"
+  },
   "use": [
    "superjson",
    "devalue"
   ],
-  "tip": ""
+  "tip": {
+   "en": "",
+   "zh": ""
+  }
  },
  "request": {
-  "problem": "可能被轉址騙去連內部網路",
+  "problem": {
+   "en": "Can be redirected into calling your internal network",
+   "zh": "可能被轉址騙去連內部網路"
+  },
   "use": [
    "got"
   ],
-  "tip": "也可以直接用 Node 內建的 fetch"
+  "tip": {
+   "en": "Node's built-in fetch also works",
+   "zh": "也可以直接用 Node 內建的 fetch"
+  }
  },
  "showdown": {
-  "problem": "可能被插入惡意腳本，或被特製文字卡死",
+  "problem": {
+   "en": "Script injection, plus crafted text that hangs it",
+   "zh": "可能被插入惡意腳本，或被特製文字卡死"
+  },
   "use": [
    "marked",
    "markdown-it"
   ],
-  "tip": "輸出外部內容時再搭配 dompurify"
+  "tip": {
+   "en": "Add dompurify when rendering outside content",
+   "zh": "輸出外部內容時再搭配 dompurify"
+  }
  },
  "sync-exec": {
-  "problem": "暫存檔可能被同一台電腦的其他人讀到",
+  "problem": {
+   "en": "Other users on the same machine can read its temp files",
+   "zh": "暫存檔可能被同一台電腦的其他人讀到"
+  },
   "use": [],
-  "tip": "改用 Node 內建的 child_process.execSync"
+  "tip": {
+   "en": "Use Node's built-in child_process.execSync",
+   "zh": "改用 Node 內建的 child_process.execSync"
+  }
  },
  "taffydb": {
-  "problem": "可能被讀到資料庫裡任何一筆資料",
+  "problem": {
+   "en": "Can expose any record in the database",
+   "zh": "可能被讀到資料庫裡任何一筆資料"
+  },
   "use": [],
-  "tip": "多數情況用陣列的 filter 和 find 就夠"
+  "tip": {
+   "en": "Plain array filter and find are usually enough",
+   "zh": "多數情況用陣列的 filter 和 find 就夠"
+  }
  },
  "timespan": {
-  "problem": "特製輸入可能讓程式卡死",
+  "problem": {
+   "en": "Crafted input can hang the process",
+   "zh": "特製輸入可能讓程式卡死"
+  },
   "use": [
    "date-fns"
   ],
-  "tip": ""
+  "tip": {
+   "en": "",
+   "zh": ""
+  }
  },
  "url-regex": {
-  "problem": "特製網址可能讓程式卡死",
+  "problem": {
+   "en": "A crafted URL can hang the process",
+   "zh": "特製網址可能讓程式卡死"
+  },
   "use": [],
-  "tip": "驗證單一網址用內建的 URL.canParse"
+  "tip": {
+   "en": "To validate a single URL, use the built-in URL.canParse",
+   "zh": "驗證單一網址用內建的 URL.canParse"
+  }
  },
  "useragent": {
-  "problem": "特製的瀏覽器字串可能讓伺服器卡死",
+  "problem": {
+   "en": "A crafted browser string can hang the server",
+   "zh": "特製的瀏覽器字串可能讓伺服器卡死"
+  },
   "use": [
    "bowser"
   ],
-  "tip": ""
+  "tip": {
+   "en": "",
+   "zh": ""
+  }
  },
  "validate.js": {
-  "problem": "特製輸入可能讓程式卡死",
+  "problem": {
+   "en": "Crafted input can hang the process",
+   "zh": "特製輸入可能讓程式卡死"
+  },
   "use": [
    "zod",
    "ajv"
   ],
-  "tip": ""
+  "tip": {
+   "en": "",
+   "zh": ""
+  }
  },
  "vue-template-compiler": {
-  "problem": "特定條件下可能被插入惡意腳本",
+  "problem": {
+   "en": "Script injection is possible under certain conditions",
+   "zh": "特定條件下可能被插入惡意腳本"
+  },
   "use": [
    "@vue/compiler-sfc"
   ],
-  "tip": "要一起升級到 Vue 3"
+  "tip": {
+   "en": "Requires moving to Vue 3",
+   "zh": "要一起升級到 Vue 3"
+  }
  },
  "xlsx": {
-  "problem": "讀取惡意試算表時可能被污染物件或卡死",
+  "problem": {
+   "en": "A malicious spreadsheet can pollute objects or hang the process",
+   "zh": "讀取惡意試算表時可能被污染物件或卡死"
+  },
   "use": [],
-  "tip": "改裝 SheetJS 官網 cdn.sheetjs.com 的新版，npm 上的不會更新"
+  "tip": {
+   "en": "Install the current version from cdn.sheetjs.com. The npm copy is no longer updated",
+   "zh": "改裝 SheetJS 官網 cdn.sheetjs.com 的新版，npm 上的不會更新"
+  }
  },
  "xmldom": {
-  "problem": "XML 注入與阻斷服務等一整串問題",
+  "problem": {
+   "en": "A long list of XML injection and denial-of-service problems",
+   "zh": "XML 注入與阻斷服務等一整串問題"
+  },
   "use": [
    "@xmldom/xmldom"
   ],
-  "tip": "同一個專案搬家"
+  "tip": {
+   "en": "Same project, new name",
+   "zh": "同一個專案搬家"
+  }
  }
 }

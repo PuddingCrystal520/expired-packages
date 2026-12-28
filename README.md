@@ -7,8 +7,7 @@
 - Your file is checked in the browser and never uploaded.
 - `package-lock.json` works too, so indirect dependencies are caught.
 - The data is refreshed every day.
-
-The website is in Traditional Chinese for now.
+- Share your result as a picture. English and Traditional Chinese.
 
 ## What gets listed
 
