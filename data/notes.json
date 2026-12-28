@@ -1,15 +1,15 @@
 {
  "@actions/glob": {
   "problem": {
-   "en": "Crafted input to globEscape can hang the process",
-   "zh": "globEscape 函式遇到特製輸入可能卡死"
+   "en": "Crafted folder paths can slow down its internal globEscape function",
+   "zh": "特製的資料夾路徑可能拖慢內部的 globEscape 函式"
   },
   "use": [
    "tinyglobby"
   ],
   "tip": {
-   "en": "Less of a concern if you don't use globEscape",
-   "zh": "沒用到 globEscape 的話影響較小"
+   "en": "Low practical risk: it only handles your own working and home folder paths",
+   "zh": "實際風險很低：它只處理你自己的工作目錄和家目錄路徑，不用急著換"
   }
  },
  "@cyntler/react-doc-viewer": {
@@ -183,12 +183,10 @@
    "en": "Passing outside input straight to a template can leak server files",
    "zh": "把外部輸入直接傳給樣板時，可能洩漏伺服器檔案"
   },
-  "use": [
-   "express-handlebars"
-  ],
+  "use": [],
   "tip": {
-   "en": "Whichever you use, never pass the whole request body to render",
-   "zh": "不論用哪個，都別把整包請求資料傳進 render"
+   "en": "Set layout yourself and never pass a whole query or request body to render. express-handlebars behaves the same way, so switching does not help",
+   "zh": "自己指定 layout，別把整包請求資料傳進 render。express-handlebars 也有同樣行為，換過去沒有用"
   }
  },
  "hoek": {
