@@ -1,3 +1,4 @@
+import { GISCUS } from './config.js';
 import { TEXT } from './i18n.js';
 import { readPackages } from './parse.js';
 import { drawReceipt } from './receipt.js';
@@ -69,7 +70,7 @@ function renderSlip() {
   checked = found.size;
   const rows = hits.map(p => `<li><b>${esc(p.n)}</b><span>${t.days(p.t)}</span><small>${p.alt.length ? t.swap + options(p) : esc(p.how[lang])}${found.get(p.n) === 'indirect' ? t.indirect : ''}</small></li>`);
   $('slip').innerHTML = `<h2>${t.receipt}</h2><p class="c">${state.file ? esc(state.file) + '<br>' : ''}${t.checked(checked)}</p>
-    <ul tabindex="0" aria-label="${t.receipt}">${rows.join('') || `<li>${t.none}<small>${t.noneNote}</small></li>`}</ul>
+    <ul tabindex="0" aria-label="${t.receipt}">${rows.join('') || `<li>${t.none}<small>${t.noneNote}</small></li>`}</ul>${hits.some(p => found.get(p.n) === 'indirect') ? `<p class="small">${t.indirectTip}</p>` : ''}
     <div class="sum"><span>${t.total}</span><strong>${hits.length}</strong></div>
     <div style="text-align:center"><span class="stamp${hits.length ? '' : ' ok'}">${hits.length ? t.stampBad : t.stampOk}</span></div>
     <div class="share"><button id="makeImg" type="button">${t.makeImg}</button><button class="alt" id="copy" type="button">${t.copy}</button></div>`;
@@ -86,8 +87,29 @@ function renderList() {
     <div><h3>${esc(p.n)}</h3><p>${esc(p.q[lang])}</p><p class="m">${[t.downloads(compact(p.d)), t[p.st], t.last(p.last)].join(sep)}</p>${mine.has(p.n) ? `<p class="m"><b>${t.yours}</b></p>` : ''}</div>
     <div><div class="days">${p.t.toLocaleString()} <small>${t.unfixed}</small></div><div class="bar"><i style="width:${p.t / longest * 100}%"></i></div>
     <p class="m"><span class="tag">${t.severity[p.s]}</span>${sep}${t.vulns(p.v.length)}${sep}<a href="https://github.com/advisories/${esc(p.v[0][0])}" target="_blank" rel="noopener">${t.oldest}</a></p></div>
-    <div class="swap"><p class="m">${t.advice}</p>${p.alt.length ? `<p>${t.swap}${p.alt.map(a => `<a href="https://www.npmjs.com/package/${esc(a)}" target="_blank" rel="noopener"><code>${esc(a)}</code></a>`).join(t.or)}</p>` : ''}${p.how[lang] ? `<p>${esc(p.how[lang])}</p>` : ''}</div></li>`).join('')
+    <div class="swap"><p class="m">${t.advice}</p>${p.alt.length ? `<p>${t.swap}${p.alt.map(a => `<a href="https://www.npmjs.com/package/${esc(a)}" target="_blank" rel="noopener"><code>${esc(a)}</code></a>`).join(t.or)}</p>` : ''}${p.how[lang] ? `<p>${esc(p.how[lang])}</p>` : ''}<button class="link" type="button" data-opinion="${esc(p.n)}" aria-expanded="false">${t.opinion}</button></div></li>`).join('')
     || `<li class="it"><p>${t.noMatch}</p></li>`;
+}
+
+// One discussion per package, loaded only when a reader opens it.
+function toggleOpinion(button) {
+  const open = button.getAttribute('aria-expanded') === 'true';
+  document.querySelector('.opinion')?.remove();
+  for (const b of document.querySelectorAll('[data-opinion]')) { b.setAttribute('aria-expanded', 'false'); b.textContent = t.opinion; }
+  if (open) return;
+  button.setAttribute('aria-expanded', 'true');
+  button.textContent = t.opinionClose;
+  const panel = Object.assign(document.createElement('div'), { className: 'opinion' });
+  panel.append(Object.assign(document.createElement('p'), { className: 'm', textContent: GISCUS.categoryId ? t.opinionHow : t.opinionSoon }));
+  button.closest('.it').append(panel);
+  if (!GISCUS.categoryId) return;
+  const script = Object.assign(document.createElement('script'), { src: 'https://giscus.app/client.js', async: true, crossOrigin: 'anonymous' });
+  Object.assign(script.dataset, {
+    repo: GISCUS.repo, repoId: GISCUS.repoId, category: GISCUS.category, categoryId: GISCUS.categoryId,
+    mapping: 'specific', term: `Replacement for ${button.dataset.opinion}`, strict: '1',
+    reactionsEnabled: '1', emitMetadata: '0', inputPosition: 'top', theme: 'preferred_color_scheme', lang: lang === 'zh' ? 'zh-TW' : 'en',
+  });
+  panel.append(script);
 }
 
 async function copyText(event) {
@@ -127,6 +149,7 @@ $('src').addEventListener('drop', e => {
   if (e.dataTransfer.files[0]) { e.preventDefault(); load(e.dataTransfer.files[0]); }
 });
 for (const id of ['find', 'sort', 'kind']) $(id).addEventListener('input', renderList);
+$('list').addEventListener('click', e => { const b = e.target.closest('[data-opinion]'); if (b) toggleOpinion(b); });
 $('close').onclick = () => $('card').close();
 $('copyImg').onclick = async e => {
   const button = e.currentTarget;

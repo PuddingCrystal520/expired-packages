@@ -470,8 +470,8 @@
     "ini"
    ],
    "how": {
-    "en": "Or call git config --list",
-    "zh": "也可以直接呼叫 git config --list"
+    "en": "Call the native git config --list instead. ini only parses text: it does not find Git’s config files or handle special sections",
+    "zh": "優先直接呼叫原生的 git config --list。ini 只會解析文字，不會幫你找 Git 設定檔，也不處理特殊區段"
    },
    "min": "0",
    "v": [
@@ -496,8 +496,8 @@
     "bowser"
    ],
    "how": {
-    "en": "",
-    "zh": ""
+    "en": "The API and result format differ, so retest any device or version checks",
+    "zh": "API 和回傳格式不同，有判斷裝置型號或版本的話要重新測試"
    },
    "min": "0",
    "v": [
@@ -894,8 +894,8 @@
     "react-pdf"
    ],
    "how": {
-    "en": "PDF only",
-    "zh": "只適用 PDF"
+    "en": "PDF only. For Office files, converting to PDF on your own server first also keeps them private",
+    "zh": "只能看 PDF。Office 檔可以先在自己的伺服器轉成 PDF，也比較不會外流"
    },
    "min": "0",
    "v": [
@@ -1073,8 +1073,8 @@
     "msw"
    ],
    "how": {
-    "en": "The first makes fake data, the second intercepts requests",
-    "zh": "前者產生假資料，後者攔截請求"
+    "en": "Pick by need, or use both: @faker-js/faker makes fake data, msw intercepts requests",
+    "zh": "依功能選，也可以一起用：@faker-js/faker 產生假資料，msw 攔截請求"
    },
    "min": "0",
    "v": [
@@ -1099,8 +1099,8 @@
     "date-fns"
    ],
    "how": {
-    "en": "",
-    "zh": ""
+    "en": "For differences between dates. date-fns returns whole units (90 seconds is 1 minute, not 1.5). For simple conversions, plain arithmetic is enough",
+    "zh": "適合算日期差。date-fns 只回傳整數（90 秒是 1 分鐘，不是 1.5）。單純換算時間直接用除法就好"
    },
    "min": "0",
    "v": [
@@ -1126,8 +1126,8 @@
     "devalue"
    ],
    "how": {
-    "en": "",
-    "zh": ""
+    "en": "superjson suits Date, Map and Set. devalue suits circular references and SSR. Neither reads data already saved in the old format",
+    "zh": "superjson 適合 Date、Map、Set，devalue 適合循環參照和 SSR。兩者都讀不了用舊格式存下來的資料"
    },
    "min": "0",
    "v": [
