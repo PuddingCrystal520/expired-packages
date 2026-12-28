@@ -5,5 +5,5 @@ export const GISCUS = {
   repo: 'PuddingCrystal520/expired-packages',
   repoId: 'R_kgDOWlNEGw',
   category: 'Announcements',
-  categoryId: '',
+  categoryId: 'DIC_kwDOWlNEG84DOmYI',
 };
