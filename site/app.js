@@ -24,6 +24,8 @@ let lang = asked.startsWith('zh') ? 'zh' : 'en';
 let t = TEXT[lang];
 let state = { text: SAMPLE, file: '' };
 let hits = [], checked = 0;
+const TOPIC = 'Replacement for '; // Discussion title, followed by the package name
+const votes = new Map(); // package name -> [👍, 👎, comments]
 
 const compact = n => new Intl.NumberFormat(t.locale, { notation: 'compact', maximumSignificantDigits: 3 }).format(n) + (lang === 'zh' ? ' ' : '');
 const options = p => p.alt.map(esc).join(t.or);
@@ -87,15 +89,36 @@ function renderList() {
     <div><h3>${esc(p.n)}</h3><p>${esc(p.q[lang])}</p><p class="m">${[t.downloads(compact(p.d)), t[p.st], t.last(p.last)].join(sep)}</p>${mine.has(p.n) ? `<p class="m"><b>${t.yours}</b></p>` : ''}</div>
     <div><div class="days">${p.t.toLocaleString()} <small>${t.unfixed}</small></div><div class="bar"><i style="width:${p.t / longest * 100}%"></i></div>
     <p class="m"><span class="tag">${t.severity[p.s]}</span>${sep}${t.vulns(p.v.length)}${sep}<a href="https://github.com/advisories/${esc(p.v[0][0])}" target="_blank" rel="noopener">${t.oldest}</a></p></div>
-    <div class="swap"><p class="m">${t.advice}</p>${p.alt.length ? `<p>${t.swap}${p.alt.map(a => `<a href="https://www.npmjs.com/package/${esc(a)}" target="_blank" rel="noopener"><code>${esc(a)}</code></a>`).join(t.or)}</p>` : ''}${p.how[lang] ? `<p>${esc(p.how[lang])}</p>` : ''}<button class="link" type="button" data-opinion="${esc(p.n)}" aria-expanded="false">${t.opinion}</button></div></li>`).join('')
+    <div class="swap"><p class="m">${t.advice}</p>${p.alt.length ? `<p>${t.swap}${p.alt.map(a => `<a href="https://www.npmjs.com/package/${esc(a)}" target="_blank" rel="noopener"><code>${esc(a)}</code></a>`).join(t.or)}</p>` : ''}${p.how[lang] ? `<p>${esc(p.how[lang])}</p>` : ''}<button class="link" type="button" data-opinion="${esc(p.n)}" aria-expanded="false">${opinionLabel(p.n)}</button></div></li>`).join('')
     || `<li class="it"><p>${t.noMatch}</p></li>`;
+}
+
+// Totals from GitHub's public API. If it can't be reached, the buttons just show no numbers.
+async function loadVotes() {
+  if (!GISCUS.categoryId) return;
+  try {
+    for (let page = 1, rows; page === 1 || rows.length === 100; page++) {
+      const answer = await fetch(`https://api.github.com/repos/${GISCUS.repo}/discussions?per_page=100&page=${page}`);
+      if (!answer.ok) return;
+      rows = await answer.json();
+      for (const d of rows) if (d.user?.login === 'giscus[bot]' && d.title.startsWith(TOPIC)) votes.set(d.title.slice(TOPIC.length), [d.reactions['+1'], d.reactions['-1'], d.comments]);
+    }
+  } catch { return; } finally {
+    for (const b of document.querySelectorAll('[data-opinion][aria-expanded="false"]')) b.textContent = opinionLabel(b.dataset.opinion);
+  }
+}
+
+function opinionLabel(name) {
+  const icons = ['👍', '👎', '💬'];
+  const totals = (votes.get(name) ?? []).map((n, i) => n ? `${icons[i]} ${n}` : '').filter(Boolean).join(' ');
+  return totals ? `${t.opinion} ${totals}` : t.opinion;
 }
 
 // One discussion per package, loaded only when a reader opens it.
 function toggleOpinion(button) {
   const open = button.getAttribute('aria-expanded') === 'true';
   document.querySelector('.opinion')?.remove();
-  for (const b of document.querySelectorAll('[data-opinion]')) { b.setAttribute('aria-expanded', 'false'); b.textContent = t.opinion; }
+  for (const b of document.querySelectorAll('[data-opinion]')) { b.setAttribute('aria-expanded', 'false'); b.textContent = opinionLabel(b.dataset.opinion); }
   if (open) return;
   button.setAttribute('aria-expanded', 'true');
   button.textContent = t.opinionClose;
@@ -106,7 +129,7 @@ function toggleOpinion(button) {
   const script = Object.assign(document.createElement('script'), { src: 'https://giscus.app/client.js', async: true, crossOrigin: 'anonymous' });
   Object.assign(script.dataset, {
     repo: GISCUS.repo, repoId: GISCUS.repoId, category: GISCUS.category, categoryId: GISCUS.categoryId,
-    mapping: 'specific', term: `Replacement for ${button.dataset.opinion}`, strict: '1',
+    mapping: 'specific', term: TOPIC + button.dataset.opinion, strict: '1',
     reactionsEnabled: '1', emitMetadata: '0', inputPosition: 'top', theme: 'preferred_color_scheme', lang: lang === 'zh' ? 'zh-TW' : 'en',
   });
   panel.append(script);
@@ -160,3 +183,4 @@ $('copyImg').onclick = async e => {
 for (const o of [...$('kind').options]) if (o.value && !DATA.some(p => p.st === o.value)) o.remove();
 $('src').value = SAMPLE;
 renderPage();
+loadVotes();
