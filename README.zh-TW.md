@@ -4,6 +4,8 @@
 
 **你的專案裝了幾個過期套件？** 貼上 `package.json`，拿一張收據：哪些套件的漏洞公開很久了，npm 上的最新版卻還沒修，還有可以換成什麼。
 
+**[打開網站](https://puddingcrystal520.github.io/expired-packages/)**
+
 - 檔案只在瀏覽器裡處理，不會上傳。
 - 支援 `package-lock.json`，連間接安裝的套件都抓得到。
 - 每天自動更新數據。

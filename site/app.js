@@ -3,7 +3,7 @@ import { TEXT } from './i18n.js';
 import { readPackages } from './parse.js';
 import { drawReceipt } from './receipt.js';
 
-const REPO = 'github.com/PuddingCrystal520/expired-packages';
+const SITE = 'puddingcrystal520.github.io/expired-packages';
 const UPDATE_UTC = [22, 17]; // Same time as the schedule in .github/workflows/update.yml
 const SAMPLE = JSON.stringify({
   name: 'my-shop',
@@ -114,14 +114,14 @@ function toggleOpinion(button) {
 
 async function copyText(event) {
   const button = event.currentTarget;
-  const text = `${hits.length ? t.share(hits.length, hits[0].n, hits[0].t) : t.shareOk(checked)}\nhttps://${REPO}`;
+  const text = `${hits.length ? t.share(hits.length, hits[0].n, hits[0].t) : t.shareOk(checked)}\nhttps://${SITE}`;
   try { await navigator.clipboard.writeText(text); button.textContent = t.copied; }
   catch { $('slip').insertAdjacentHTML('beforeend', `<p class="small" style="user-select:all">${esc(text)}</p>`); }
 }
 
 let picture, pictureUrl;
 async function openCard() {
-  picture = await drawReceipt({ t, hits, checked, link: REPO });
+  picture = await drawReceipt({ t, hits, checked, link: SITE });
   URL.revokeObjectURL(pictureUrl);
   pictureUrl = URL.createObjectURL(picture);
   $('cardImg').src = $('save').href = pictureUrl;

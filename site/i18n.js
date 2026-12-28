@@ -2,7 +2,7 @@ const count = (n, one, many = one + 's') => `${n.toLocaleString('en')} ${n === 1
 
 export const TEXT = {
   en: {
-    locale: 'en', switchTo: '中文',
+    locale: 'en', switchTo: '中文', star: 'Star on GitHub',
     title: ['How many expired packages', 'are in your project?'],
     intro: 'Paste your package.json to see which packages have a long-public vulnerability that the latest npm release still hasn’t fixed.',
     label: 'package.json or package-lock.json', choose: 'Choose a file', clear: 'Clear',
@@ -40,7 +40,7 @@ export const TEXT = {
     ],
   },
   zh: {
-    locale: 'zh-TW', switchTo: 'English',
+    locale: 'zh-TW', switchTo: 'English', star: '到 GitHub 給星星',
     title: ['你的專案裝了', '幾個過期套件？'],
     intro: '貼上 package.json，看看哪些套件的漏洞公開很久了，npm 上的最新版卻還沒修。',
     label: 'package.json 或 package-lock.json', choose: '選擇檔案', clear: '清空',

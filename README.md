@@ -4,6 +4,8 @@
 
 **How many expired packages are in your project?** Paste your `package.json` and get a receipt: which packages have a long-public vulnerability that the latest npm release still hasn't fixed, and what to switch to.
 
+**[Open the website](https://puddingcrystal520.github.io/expired-packages/)**
+
 - Your file is checked in the browser and never uploaded.
 - `package-lock.json` works too, so indirect dependencies are caught.
 - The data is refreshed every day.
