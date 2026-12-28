@@ -7,7 +7,7 @@ const REPO = 'github.com/PuddingCrystal520/expired-packages';
 const UPDATE_UTC = [22, 17]; // Same time as the schedule in .github/workflows/update.yml
 const SAMPLE = JSON.stringify({
   name: 'my-shop',
-  dependencies: { express: '^5.0.0', hbs: '^4.2.0', lodash: '^4.18.0', request: '^2.88.2', xlsx: '^0.18.5' },
+  dependencies: { express: '^5.0.0', lodash: '^4.18.0', request: '^2.88.2', showdown: '^2.1.0', xlsx: '^0.18.5' },
   devDependencies: { 'extract-zip': '^2.0.1' },
 }, null, 2);
 
@@ -157,5 +157,6 @@ $('copyImg').onclick = async e => {
   catch { button.textContent = t.copyFail; }
 };
 
+for (const o of [...$('kind').options]) if (o.value && !DATA.some(p => p.st === o.value)) o.remove();
 $('src').value = SAMPLE;
 renderPage();

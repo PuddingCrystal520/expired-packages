@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:50:40.500Z",
+ "updated": "2026-12-28T17:16:43.340Z",
  "packages": [
   {
    "n": "extract-zip",
@@ -562,32 +562,6 @@
    ]
   },
   {
-   "n": "@actions/glob",
-   "d": 617785,
-   "s": 0,
-   "st": "live",
-   "last": "2026-04-21",
-   "q": {
-    "en": "Crafted folder paths can slow down its internal globEscape function",
-    "zh": "特製的資料夾路徑可能拖慢內部的 globEscape 函式"
-   },
-   "alt": [
-    "tinyglobby"
-   ],
-   "how": {
-    "en": "Low practical risk: it only handles your own working and home folder paths",
-    "zh": "實際風險很低：它只處理你自己的工作目錄和家目錄路徑，不用急著換"
-   },
-   "min": "0.5.0",
-   "v": [
-    [
-     "GHSA-2gwh-2hvc-7qgh",
-     "2025-06-09",
-     0
-    ]
-   ]
-  },
-  {
    "n": "angular",
    "d": 522532,
    "s": 1,
@@ -800,30 +774,6 @@
      "GHSA-q75g-2496-mxpp",
      "2018-07-24",
      1
-    ]
-   ]
-  },
-  {
-   "n": "hbs",
-   "d": 307723,
-   "s": 0,
-   "st": "live",
-   "last": "2026-10-22",
-   "q": {
-    "en": "Passing outside input straight to a template can leak server files",
-    "zh": "把外部輸入直接傳給樣板時，可能洩漏伺服器檔案"
-   },
-   "alt": [],
-   "how": {
-    "en": "No suitable replacement package for now: express-handlebars carries the same risk. Fix it in your code by setting layout yourself and never passing a whole query or request body to render",
-    "zh": "暫無合適的替代套件，express-handlebars 也有同樣風險。請從程式碼改善：自己指定 layout，別把整包請求資料傳進 render"
-   },
-   "min": "0",
-   "v": [
-    [
-     "GHSA-7f5c-rpf4-86p8",
-     "2021-08-16",
-     0
     ]
    ]
   },

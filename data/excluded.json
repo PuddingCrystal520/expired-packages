@@ -14,5 +14,13 @@
  "@clerk/clerk-react": {
   "en": "Fixed versions are published (from 5.61.6). Only the npm latest tag does not point to them.",
   "zh": "修好的版本已發布 (5.61.6 起)，只是 npm 的 latest 標籤沒指過去"
+ },
+ "hbs": {
+  "en": "Still actively maintained, and its docs say to treat render data as trusted. The common alternative behaves the same way, so there is nothing better to switch to.",
+  "zh": "作者仍積極維護，說明文件也寫明傳入的資料必須可信。常見的替代品有同樣行為，沒有更好的可換。"
+ },
+ "@actions/glob": {
+  "en": "Low practical risk: the affected function is internal and only handles your own folder paths.",
+  "zh": "實際風險很低：受影響的是內部函式，只處理你自己的資料夾路徑。"
  }
 }
