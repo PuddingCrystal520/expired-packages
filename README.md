@@ -22,6 +22,19 @@ Being listed does not mean your project is exploitable. That depends on how you 
 
 The nudge is for those of us still installing these packages, not for maintainers. Many of them work for free, and they are free to stop.
 
+## What gets recommended
+
+A replacement package is suggested only when it:
+
+1. Does the same main job as the original
+2. Has no known unfixed vulnerability of moderate severity or higher
+3. Has over 100,000 weekly downloads and a release in the past year
+4. Lowers the original risk instead of carrying the same one over
+
+Node.js versions, frameworks and licenses vary, so check those against your own project. When nothing fits, the list says so.
+
+These are checked by hand when a note is written, not by the daily update.
+
 ## Run it locally
 
 Needs Node 22 or later. Refreshing the data also needs `unzip`.

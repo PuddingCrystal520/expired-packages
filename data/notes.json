@@ -184,8 +184,8 @@
   },
   "use": [],
   "tip": {
-   "en": "Set layout yourself and never pass a whole query or request body to render. express-handlebars behaves the same way, so switching does not help",
-   "zh": "自己指定 layout，別把整包請求資料傳進 render。express-handlebars 也有同樣行為，換過去沒有用"
+   "en": "No suitable replacement package for now: express-handlebars carries the same risk. Fix it in your code by setting layout yourself and never passing a whole query or request body to render",
+   "zh": "暫無合適的替代套件，express-handlebars 也有同樣風險。請從程式碼改善：自己指定 layout，別把整包請求資料傳進 render"
   }
  },
  "hoek": {
