@@ -30,15 +30,16 @@ const votes = new Map(); // package name -> [👍, 👎, comments]
 const compact = n => new Intl.NumberFormat(t.locale, { notation: 'compact', maximumSignificantDigits: 3 }).format(n) + (lang === 'zh' ? ' ' : '');
 const options = p => p.alt.map(esc).join(t.or);
 
+// GitHub can start a scheduled run hours late, so the page shows the day and not the time.
 function nextUpdate(now = new Date()) {
-  const next = new Date(now);
+  const next = new Date(updated);
   next.setUTCHours(...UPDATE_UTC, 0, 0);
-  if (next <= now) next.setUTCDate(next.getUTCDate() + 1);
-  return next;
+  if (next <= new Date(updated)) next.setUTCDate(next.getUTCDate() + 1);
+  return next < now ? now : next;
 }
 // Shown in the visitor's own time zone.
 const day = d => new Date(d).toLocaleDateString(t.locale, { year: 'numeric', month: 'long', day: 'numeric' });
-const dayTime = d => d.toLocaleString(t.locale, { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const shortDay = d => d.toLocaleDateString(t.locale, { month: 'long', day: 'numeric' });
 
 function renderPage() {
   document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
@@ -52,7 +53,7 @@ function renderPage() {
   $('find').placeholder = t.find;
   for (const id of ['find', 'sort', 'kind']) $(id).setAttribute('aria-label', t[id]);
   $('listTitle').textContent = t.listTitle(DATA.length);
-  $('when').textContent = t.when(day(updated), dayTime(nextUpdate()));
+  $('when').textContent = t.when(day(updated), shortDay(nextUpdate()));
   $('about').innerHTML = t.about(day(updated)).map(s => `<li>${esc(s)}</li>`).join('');
   $('cardImg').alt = t.cardAlt;
   renderSlip();
