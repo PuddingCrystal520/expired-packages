@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-29T04:15:43.093Z",
+ "updated": "2026-12-29T23:26:27.635Z",
  "packages": [
   {
    "n": "extract-zip",
-   "d": 23751699,
+   "d": 22965724,
    "s": 1,
    "st": "idle",
    "last": "2020-06-10",
@@ -34,7 +34,7 @@
   },
   {
    "n": "xlsx",
-   "d": 12411910,
+   "d": 12239796,
    "s": 1,
    "st": "idle",
    "last": "2022-03-24",
@@ -63,7 +63,7 @@
   },
   {
    "n": "request",
-   "d": 12379949,
+   "d": 11888411,
    "s": 0,
    "st": "dep",
    "last": "2020-02-11",
@@ -89,7 +89,7 @@
   },
   {
    "n": "ip",
-   "d": 7881828,
+   "d": 7569488,
    "s": 1,
    "st": "idle",
    "last": "2024-02-19",
@@ -115,7 +115,7 @@
   },
   {
    "n": "hoek",
-   "d": 2786580,
+   "d": 2638881,
    "s": 1,
    "st": "dep",
    "last": "2023-12-26",
@@ -141,7 +141,7 @@
   },
   {
    "n": "decompress",
-   "d": 2669987,
+   "d": 2523861,
    "s": 2,
    "st": "idle",
    "last": "2020-04-01",
@@ -192,7 +192,7 @@
   },
   {
    "n": "vue-template-compiler",
-   "d": 2395150,
+   "d": 2290959,
    "s": 0,
    "st": "idle",
    "last": "2023-12-24",
@@ -218,7 +218,7 @@
   },
   {
    "n": "lodash.pick",
-   "d": 1988196,
+   "d": 1874959,
    "s": 1,
    "st": "dep",
    "last": "2016-08-13",
@@ -244,7 +244,7 @@
   },
   {
    "n": "lodash.set",
-   "d": 1732932,
+   "d": 1626983,
    "s": 1,
    "st": "idle",
    "last": "2016-08-13",
@@ -270,7 +270,7 @@
   },
   {
    "n": "dicer",
-   "d": 1621380,
+   "d": 1533703,
    "s": 1,
    "st": "idle",
    "last": "2021-12-19",
@@ -296,7 +296,7 @@
   },
   {
    "n": "xmldom",
-   "d": 1468138,
+   "d": 1418848,
    "s": 2,
    "st": "idle",
    "last": "2021-04-17",
@@ -397,7 +397,7 @@
   },
   {
    "n": "showdown",
-   "d": 1236142,
+   "d": 1165265,
    "s": 0,
    "st": "idle",
    "last": "2022-04-21",
@@ -434,7 +434,7 @@
   },
   {
    "n": "bigint-buffer",
-   "d": 1086809,
+   "d": 1077800,
    "s": 1,
    "st": "idle",
    "last": "2019-10-17",
@@ -458,7 +458,7 @@
   },
   {
    "n": "parse-git-config",
-   "d": 847249,
+   "d": 812266,
    "s": 1,
    "st": "idle",
    "last": "2018-11-20",
@@ -484,7 +484,7 @@
   },
   {
    "n": "useragent",
-   "d": 776460,
+   "d": 730892,
    "s": 0,
    "st": "idle",
    "last": "2018-01-30",
@@ -510,7 +510,7 @@
   },
   {
    "n": "apollo-server-core",
-   "d": 737814,
+   "d": 702885,
    "s": 0,
    "st": "dep",
    "last": "2023-11-14",
@@ -536,7 +536,7 @@
   },
   {
    "n": "validate.js",
-   "d": 703020,
+   "d": 661936,
    "s": 0,
    "st": "idle",
    "last": "2019-06-15",
@@ -563,7 +563,7 @@
   },
   {
    "n": "angular",
-   "d": 522532,
+   "d": 490755,
    "s": 1,
    "st": "dep",
    "last": "2022-04-07",
@@ -619,7 +619,7 @@
   },
   {
    "n": "expr-eval",
-   "d": 495115,
+   "d": 487613,
    "s": 2,
    "st": "idle",
    "last": "2019-09-28",
@@ -655,7 +655,7 @@
   },
   {
    "n": "taffydb",
-   "d": 437583,
+   "d": 416510,
    "s": 1,
    "st": "idle",
    "last": "2016-09-18",
@@ -678,34 +678,8 @@
    ]
   },
   {
-   "n": "@mariozechner/pi-coding-agent",
-   "d": 422793,
-   "s": 1,
-   "st": "dep",
-   "last": "2026-05-07",
-   "q": {
-    "en": "Other users of a shared Linux machine can gain your privileges",
-    "zh": "共用的 Linux 主機上可能被其他使用者提權"
-   },
-   "alt": [
-    "@earendil-works/pi-coding-agent"
-   ],
-   "how": {
-    "en": "Same package, new name",
-    "zh": "同一個套件搬家"
-   },
-   "min": "0.50.0",
-   "v": [
-    [
-     "GHSA-jfgx-wxx8-mp94",
-     "2026-06-17",
-     1
-    ]
-   ]
-  },
-  {
    "n": "is_js",
-   "d": 417124,
+   "d": 383574,
    "s": 1,
    "st": "idle",
    "last": "2016-09-13",
@@ -730,8 +704,34 @@
    ]
   },
   {
+   "n": "@mariozechner/pi-coding-agent",
+   "d": 367734,
+   "s": 1,
+   "st": "dep",
+   "last": "2026-05-07",
+   "q": {
+    "en": "Other users of a shared Linux machine can gain your privileges",
+    "zh": "共用的 Linux 主機上可能被其他使用者提權"
+   },
+   "alt": [
+    "@earendil-works/pi-coding-agent"
+   ],
+   "how": {
+    "en": "Same package, new name",
+    "zh": "同一個套件搬家"
+   },
+   "min": "0.50.0",
+   "v": [
+    [
+     "GHSA-jfgx-wxx8-mp94",
+     "2026-06-17",
+     1
+    ]
+   ]
+  },
+  {
    "n": "url-regex",
-   "d": 341932,
+   "d": 318289,
    "s": 1,
    "st": "idle",
    "last": "2019-04-21",
@@ -755,7 +755,7 @@
   },
   {
    "n": "parsejson",
-   "d": 315886,
+   "d": 296969,
    "s": 1,
    "st": "idle",
    "last": "2016-10-27",
@@ -778,60 +778,8 @@
    ]
   },
   {
-   "n": "angular-sanitize",
-   "d": 201165,
-   "s": 0,
-   "st": "dep",
-   "last": "2022-04-07",
-   "q": {
-    "en": "Image source restrictions can be bypassed",
-    "zh": "可能繞過圖片來源限制"
-   },
-   "alt": [
-    "dompurify"
-   ],
-   "how": {
-    "en": "AngularJS is end-of-life",
-    "zh": "AngularJS 已停止支援"
-   },
-   "min": "1.3.1",
-   "v": [
-    [
-     "GHSA-4p4w-6hg8-63wx",
-     "2025-06-04",
-     0
-    ]
-   ]
-  },
-  {
-   "n": "private-ip",
-   "d": 197251,
-   "s": 1,
-   "st": "idle",
-   "last": "2024-01-25",
-   "q": {
-    "en": "Misses some internal IP ranges",
-    "zh": "漏認部分內部 IP 範圍"
-   },
-   "alt": [
-    "ipaddr.js"
-   ],
-   "how": {
-    "en": "Use ipaddr.process(address).range(): only unicast is a public address",
-    "zh": "用 ipaddr.process(位址).range() 判斷，只有 unicast 才是公開 IP"
-   },
-   "min": "0",
-   "v": [
-    [
-     "GHSA-9h3q-32c7-r533",
-     "2025-07-23",
-     1
-    ]
-   ]
-  },
-  {
    "n": "@cyntler/react-doc-viewer",
-   "d": 189083,
+   "d": 188484,
    "s": 0,
    "st": "idle",
    "last": "2025-09-24",
@@ -856,8 +804,34 @@
    ]
   },
   {
+   "n": "angular-sanitize",
+   "d": 179775,
+   "s": 0,
+   "st": "dep",
+   "last": "2022-04-07",
+   "q": {
+    "en": "Image source restrictions can be bypassed",
+    "zh": "可能繞過圖片來源限制"
+   },
+   "alt": [
+    "dompurify"
+   ],
+   "how": {
+    "en": "AngularJS is end-of-life",
+    "zh": "AngularJS 已停止支援"
+   },
+   "min": "1.3.1",
+   "v": [
+    [
+     "GHSA-4p4w-6hg8-63wx",
+     "2025-06-04",
+     0
+    ]
+   ]
+  },
+  {
    "n": "pkg",
-   "d": 179168,
+   "d": 169067,
    "s": 0,
    "st": "idle",
    "last": "2023-03-08",
@@ -882,8 +856,34 @@
    ]
   },
   {
+   "n": "private-ip",
+   "d": 157921,
+   "s": 1,
+   "st": "idle",
+   "last": "2024-01-25",
+   "q": {
+    "en": "Misses some internal IP ranges",
+    "zh": "漏認部分內部 IP 範圍"
+   },
+   "alt": [
+    "ipaddr.js"
+   ],
+   "how": {
+    "en": "Use ipaddr.process(address).range(): only unicast is a public address",
+    "zh": "用 ipaddr.process(位址).range() 判斷，只有 unicast 才是公開 IP"
+   },
+   "min": "0",
+   "v": [
+    [
+     "GHSA-9h3q-32c7-r533",
+     "2025-07-23",
+     1
+    ]
+   ]
+  },
+  {
    "n": "apollo-server",
-   "d": 169301,
+   "d": 155105,
    "s": 1,
    "st": "dep",
    "last": "2023-11-14",
@@ -908,34 +908,8 @@
    ]
   },
   {
-   "n": "ngrok",
-   "d": 148293,
-   "s": 1,
-   "st": "idle",
-   "last": "2023-05-07",
-   "q": {
-    "en": "System commands can be injected",
-    "zh": "可能被注入系統指令"
-   },
-   "alt": [
-    "@ngrok/ngrok"
-   ],
-   "how": {
-    "en": "ngrok's own newer package",
-    "zh": "ngrok 官方的新套件"
-   },
-   "min": "0",
-   "v": [
-    [
-     "GHSA-qr28-p3wr-mxq3",
-     "2026-05-18",
-     1
-    ]
-   ]
-  },
-  {
    "n": "js-video-url-parser",
-   "d": 146428,
+   "d": 142789,
    "s": 0,
    "st": "idle",
    "last": "2021-11-20",
@@ -960,8 +934,34 @@
    ]
   },
   {
+   "n": "ngrok",
+   "d": 139111,
+   "s": 1,
+   "st": "idle",
+   "last": "2023-05-07",
+   "q": {
+    "en": "System commands can be injected",
+    "zh": "可能被注入系統指令"
+   },
+   "alt": [
+    "@ngrok/ngrok"
+   ],
+   "how": {
+    "en": "ngrok's own newer package",
+    "zh": "ngrok 官方的新套件"
+   },
+   "min": "0",
+   "v": [
+    [
+     "GHSA-qr28-p3wr-mxq3",
+     "2026-05-18",
+     1
+    ]
+   ]
+  },
+  {
    "n": "@nx/s3-cache",
-   "d": 139393,
+   "d": 129031,
    "s": 1,
    "st": "dep",
    "last": "2026-05-22",
@@ -984,32 +984,8 @@
    ]
   },
   {
-   "n": "sync-exec",
-   "d": 131884,
-   "s": 0,
-   "st": "idle",
-   "last": "2015-08-24",
-   "q": {
-    "en": "Other users on the same machine can read its temp files",
-    "zh": "暫存檔可能被同一台電腦的其他人讀到"
-   },
-   "alt": [],
-   "how": {
-    "en": "Use Node's built-in child_process.execSync",
-    "zh": "改用 Node 內建的 child_process.execSync"
-   },
-   "min": "0",
-   "v": [
-    [
-     "GHSA-38h8-x697-gh8q",
-     "2018-11-09",
-     0
-    ]
-   ]
-  },
-  {
    "n": "mockjs",
-   "d": 123918,
+   "d": 121083,
    "s": 1,
    "st": "idle",
    "last": "2019-10-25",
@@ -1035,8 +1011,32 @@
    ]
   },
   {
+   "n": "sync-exec",
+   "d": 120054,
+   "s": 0,
+   "st": "idle",
+   "last": "2015-08-24",
+   "q": {
+    "en": "Other users on the same machine can read its temp files",
+    "zh": "暫存檔可能被同一台電腦的其他人讀到"
+   },
+   "alt": [],
+   "how": {
+    "en": "Use Node's built-in child_process.execSync",
+    "zh": "改用 Node 內建的 child_process.execSync"
+   },
+   "min": "0",
+   "v": [
+    [
+     "GHSA-38h8-x697-gh8q",
+     "2018-11-09",
+     0
+    ]
+   ]
+  },
+  {
    "n": "timespan",
-   "d": 116929,
+   "d": 115794,
    "s": 1,
    "st": "idle",
    "last": "2013-10-08",
@@ -1061,35 +1061,8 @@
    ]
   },
   {
-   "n": "replicator",
-   "d": 104466,
-   "s": 0,
-   "st": "idle",
-   "last": "2021-05-24",
-   "q": {
-    "en": "Restoring untrusted data is unsafe",
-    "zh": "還原不可信的資料時可能出事"
-   },
-   "alt": [
-    "superjson",
-    "devalue"
-   ],
-   "how": {
-    "en": "superjson suits Date, Map and Set. devalue suits circular references and SSR. Neither reads data already saved in the old format",
-    "zh": "superjson 適合 Date、Map、Set，devalue 適合循環參照和 SSR。兩者都讀不了用舊格式存下來的資料"
-   },
-   "min": "0",
-   "v": [
-    [
-     "GHSA-2gmp-34j9-fqjm",
-     "2026-04-01",
-     0
-    ]
-   ]
-  },
-  {
    "n": "git-clone",
-   "d": 102932,
+   "d": 100564,
    "s": 1,
    "st": "idle",
    "last": "2021-09-28",
