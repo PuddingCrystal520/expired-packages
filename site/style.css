@@ -16,6 +16,7 @@ textarea.over{outline:4px dashed #c8102e}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 button,.btn{min-height:44px;padding:9px 18px;border:2px solid #141412;border-radius:4px;background:#141412;color:#fff;font-weight:700;font-size:16px;line-height:1.4;font-family:inherit;cursor:pointer}
 .alt{background:transparent;color:#141412}
+.btn{display:inline-flex;align-items:center}
 .btn input{position:absolute;opacity:0;width:1px;height:1px}.btn:focus-within{outline:3px solid #1450d2;outline-offset:2px}
 .small{font-size:14px;margin:12px 0 0}
 .slip{position:relative;background:#fff;color:#141412;padding:28px 24px 34px;filter:drop-shadow(0 10px 0 #0002);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
