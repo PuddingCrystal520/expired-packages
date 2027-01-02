@@ -1,9 +1,9 @@
 {
- "updated": "2027-01-01T07:43:37.279Z",
+ "updated": "2027-01-02T02:44:33.769Z",
  "packages": [
   {
    "n": "extract-zip",
-   "d": 20788966,
+   "d": 20101928,
    "s": 1,
    "st": "idle",
    "last": "2020-06-10",
@@ -34,7 +34,7 @@
   },
   {
    "n": "xlsx",
-   "d": 11423690,
+   "d": 11140942,
    "s": 1,
    "st": "idle",
    "last": "2022-03-24",
@@ -63,7 +63,7 @@
   },
   {
    "n": "request",
-   "d": 10573332,
+   "d": 10112926,
    "s": 0,
    "st": "dep",
    "last": "2020-02-11",
@@ -89,7 +89,7 @@
   },
   {
    "n": "ip",
-   "d": 6612340,
+   "d": 6288232,
    "s": 1,
    "st": "idle",
    "last": "2024-02-19",
@@ -115,7 +115,7 @@
   },
   {
    "n": "hoek",
-   "d": 2299030,
+   "d": 2195515,
    "s": 1,
    "st": "dep",
    "last": "2023-12-26",
@@ -141,7 +141,7 @@
   },
   {
    "n": "decompress",
-   "d": 2183302,
+   "d": 2099881,
    "s": 2,
    "st": "idle",
    "last": "2020-04-01",
@@ -192,7 +192,7 @@
   },
   {
    "n": "vue-template-compiler",
-   "d": 2015051,
+   "d": 1924585,
    "s": 0,
    "st": "idle",
    "last": "2023-12-24",
@@ -218,7 +218,7 @@
   },
   {
    "n": "lodash.pick",
-   "d": 1625381,
+   "d": 1562673,
    "s": 1,
    "st": "dep",
    "last": "2016-08-13",
@@ -244,7 +244,7 @@
   },
   {
    "n": "lodash.set",
-   "d": 1387594,
+   "d": 1292643,
    "s": 1,
    "st": "idle",
    "last": "2016-08-13",
@@ -270,7 +270,7 @@
   },
   {
    "n": "dicer",
-   "d": 1327989,
+   "d": 1291775,
    "s": 1,
    "st": "idle",
    "last": "2021-12-19",
@@ -296,7 +296,7 @@
   },
   {
    "n": "xmldom",
-   "d": 1252354,
+   "d": 1192311,
    "s": 2,
    "st": "idle",
    "last": "2021-04-17",
@@ -397,7 +397,7 @@
   },
   {
    "n": "showdown",
-   "d": 1043056,
+   "d": 1022207,
    "s": 0,
    "st": "idle",
    "last": "2022-04-21",
@@ -434,7 +434,7 @@
   },
   {
    "n": "bigint-buffer",
-   "d": 1036799,
+   "d": 1002407,
    "s": 1,
    "st": "idle",
    "last": "2019-10-17",
@@ -458,7 +458,7 @@
   },
   {
    "n": "parse-git-config",
-   "d": 713888,
+   "d": 678073,
    "s": 1,
    "st": "idle",
    "last": "2018-11-20",
@@ -483,34 +483,8 @@
    ]
   },
   {
-   "n": "useragent",
-   "d": 632655,
-   "s": 0,
-   "st": "idle",
-   "last": "2018-01-30",
-   "q": {
-    "en": "A crafted browser string can hang the server",
-    "zh": "特製的瀏覽器字串可能讓伺服器卡死"
-   },
-   "alt": [
-    "bowser"
-   ],
-   "how": {
-    "en": "The API and result format differ, so retest any device or version checks",
-    "zh": "API 和回傳格式不同，有判斷裝置型號或版本的話要重新測試"
-   },
-   "min": "0",
-   "v": [
-    [
-     "GHSA-mgfv-m47x-4wqp",
-     "2024-10-26",
-     0
-    ]
-   ]
-  },
-  {
    "n": "apollo-server-core",
-   "d": 631904,
+   "d": 615514,
    "s": 0,
    "st": "dep",
    "last": "2023-11-14",
@@ -535,8 +509,34 @@
    ]
   },
   {
+   "n": "useragent",
+   "d": 590200,
+   "s": 0,
+   "st": "idle",
+   "last": "2018-01-30",
+   "q": {
+    "en": "A crafted browser string can hang the server",
+    "zh": "特製的瀏覽器字串可能讓伺服器卡死"
+   },
+   "alt": [
+    "bowser"
+   ],
+   "how": {
+    "en": "The API and result format differ, so retest any device or version checks",
+    "zh": "API 和回傳格式不同，有判斷裝置型號或版本的話要重新測試"
+   },
+   "min": "0",
+   "v": [
+    [
+     "GHSA-mgfv-m47x-4wqp",
+     "2024-10-26",
+     0
+    ]
+   ]
+  },
+  {
    "n": "validate.js",
-   "d": 554294,
+   "d": 524421,
    "s": 0,
    "st": "idle",
    "last": "2019-06-15",
@@ -563,7 +563,7 @@
   },
   {
    "n": "expr-eval",
-   "d": 462260,
+   "d": 479255,
    "s": 2,
    "st": "idle",
    "last": "2019-09-28",
@@ -599,7 +599,7 @@
   },
   {
    "n": "angular",
-   "d": 421171,
+   "d": 402776,
    "s": 1,
    "st": "dep",
    "last": "2022-04-07",
@@ -655,7 +655,7 @@
   },
   {
    "n": "taffydb",
-   "d": 384798,
+   "d": 377537,
    "s": 1,
    "st": "idle",
    "last": "2016-09-18",
@@ -679,7 +679,7 @@
   },
   {
    "n": "@mariozechner/pi-coding-agent",
-   "d": 281480,
+   "d": 269328,
    "s": 1,
    "st": "dep",
    "last": "2026-05-07",
@@ -704,8 +704,56 @@
    ]
   },
   {
+   "n": "url-regex",
+   "d": 251140,
+   "s": 1,
+   "st": "idle",
+   "last": "2019-04-21",
+   "q": {
+    "en": "A crafted URL can hang the process",
+    "zh": "特製網址可能讓程式卡死"
+   },
+   "alt": [],
+   "how": {
+    "en": "To validate a single URL, use the built-in URL.canParse",
+    "zh": "驗證單一網址用內建的 URL.canParse"
+   },
+   "min": "0",
+   "v": [
+    [
+     "GHSA-v4rh-8p82-6h5w",
+     "2020-06-22",
+     1
+    ]
+   ]
+  },
+  {
+   "n": "parsejson",
+   "d": 232067,
+   "s": 1,
+   "st": "idle",
+   "last": "2016-10-27",
+   "q": {
+    "en": "Crafted input can hang the process",
+    "zh": "特製輸入可能讓程式卡死"
+   },
+   "alt": [],
+   "how": {
+    "en": "Use the built-in JSON.parse",
+    "zh": "改用內建的 JSON.parse"
+   },
+   "min": "0",
+   "v": [
+    [
+     "GHSA-q75g-2496-mxpp",
+     "2018-07-24",
+     1
+    ]
+   ]
+  },
+  {
    "n": "is_js",
-   "d": 265097,
+   "d": 221208,
    "s": 1,
    "st": "idle",
    "last": "2016-09-13",
@@ -730,56 +778,8 @@
    ]
   },
   {
-   "n": "url-regex",
-   "d": 264016,
-   "s": 1,
-   "st": "idle",
-   "last": "2019-04-21",
-   "q": {
-    "en": "A crafted URL can hang the process",
-    "zh": "特製網址可能讓程式卡死"
-   },
-   "alt": [],
-   "how": {
-    "en": "To validate a single URL, use the built-in URL.canParse",
-    "zh": "驗證單一網址用內建的 URL.canParse"
-   },
-   "min": "0",
-   "v": [
-    [
-     "GHSA-v4rh-8p82-6h5w",
-     "2020-06-22",
-     1
-    ]
-   ]
-  },
-  {
-   "n": "parsejson",
-   "d": 245859,
-   "s": 1,
-   "st": "idle",
-   "last": "2016-10-27",
-   "q": {
-    "en": "Crafted input can hang the process",
-    "zh": "特製輸入可能讓程式卡死"
-   },
-   "alt": [],
-   "how": {
-    "en": "Use the built-in JSON.parse",
-    "zh": "改用內建的 JSON.parse"
-   },
-   "min": "0",
-   "v": [
-    [
-     "GHSA-q75g-2496-mxpp",
-     "2018-07-24",
-     1
-    ]
-   ]
-  },
-  {
    "n": "@cyntler/react-doc-viewer",
-   "d": 167975,
+   "d": 166428,
    "s": 0,
    "st": "idle",
    "last": "2025-09-24",
@@ -805,7 +805,7 @@
   },
   {
    "n": "pkg",
-   "d": 154817,
+   "d": 154455,
    "s": 0,
    "st": "idle",
    "last": "2023-03-08",
@@ -831,7 +831,7 @@
   },
   {
    "n": "angular-sanitize",
-   "d": 147457,
+   "d": 143348,
    "s": 0,
    "st": "dep",
    "last": "2022-04-07",
@@ -856,34 +856,8 @@
    ]
   },
   {
-   "n": "apollo-server",
-   "d": 125306,
-   "s": 1,
-   "st": "dep",
-   "last": "2023-11-14",
-   "q": {
-    "en": "Crafted requests can take the server down",
-    "zh": "可能被特製請求癱瘓"
-   },
-   "alt": [
-    "@apollo/server"
-   ],
-   "how": {
-    "en": "The official successor",
-    "zh": "官方的後續版本"
-   },
-   "min": "2.0.0",
-   "v": [
-    [
-     "GHSA-mp6q-xf9x-fwf7",
-     "2026-02-04",
-     1
-    ]
-   ]
-  },
-  {
    "n": "js-video-url-parser",
-   "d": 123871,
+   "d": 121354,
    "s": 0,
    "st": "idle",
    "last": "2021-11-20",
@@ -908,8 +882,34 @@
    ]
   },
   {
+   "n": "apollo-server",
+   "d": 116770,
+   "s": 1,
+   "st": "dep",
+   "last": "2023-11-14",
+   "q": {
+    "en": "Crafted requests can take the server down",
+    "zh": "可能被特製請求癱瘓"
+   },
+   "alt": [
+    "@apollo/server"
+   ],
+   "how": {
+    "en": "The official successor",
+    "zh": "官方的後續版本"
+   },
+   "min": "2.0.0",
+   "v": [
+    [
+     "GHSA-mp6q-xf9x-fwf7",
+     "2026-02-04",
+     1
+    ]
+   ]
+  },
+  {
    "n": "ngrok",
-   "d": 120361,
+   "d": 115595,
    "s": 1,
    "st": "idle",
    "last": "2023-05-07",
@@ -935,7 +935,7 @@
   },
   {
    "n": "mockjs",
-   "d": 114404,
+   "d": 108547,
    "s": 1,
    "st": "idle",
    "last": "2019-10-25",
@@ -962,7 +962,7 @@
   },
   {
    "n": "timespan",
-   "d": 110631,
+   "d": 108201,
    "s": 1,
    "st": "idle",
    "last": "2013-10-08",
@@ -987,32 +987,8 @@
    ]
   },
   {
-   "n": "@nx/s3-cache",
-   "d": 105108,
-   "s": 1,
-   "st": "dep",
-   "last": "2026-05-22",
-   "q": {
-    "en": "A malicious cache file can write outside the target folder",
-    "zh": "惡意快取檔可能寫到資料夾外"
-   },
-   "alt": [],
-   "how": {
-    "en": "Follow Nx's docs to move to another cache option",
-    "zh": "依 Nx 官方說明改用其他快取方式"
-   },
-   "min": "0",
-   "v": [
-    [
-     "GHSA-vp3h-ghgh-jr7g",
-     "2026-08-06",
-     1
-    ]
-   ]
-  },
-  {
    "n": "sync-exec",
-   "d": 102979,
+   "d": 100114,
    "s": 0,
    "st": "idle",
    "last": "2015-08-24",
